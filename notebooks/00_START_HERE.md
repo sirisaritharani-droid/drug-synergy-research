@@ -1,0 +1,1 @@
+Start with README.md. Run the three scripts in src in order. Your first goal is to understand IC50 → Sensitive/Resistant → DRS → Features → Model → Prediction.

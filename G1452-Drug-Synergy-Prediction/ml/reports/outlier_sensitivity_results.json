@@ -1,0 +1,26 @@
+{
+    "all_training_records": {
+        "training_records": 28619,
+        "testing_records": 7878,
+        "test_set_unchanged": true,
+        "MAE": 4.45189351420691,
+        "RMSE": 6.687771151223494,
+        "R2": 0.27936614303441565
+    },
+    "training_zip_at_most_100": {
+        "training_records": 28609,
+        "testing_records": 7878,
+        "test_set_unchanged": true,
+        "MAE": 4.388775912891512,
+        "RMSE": 6.499947735453407,
+        "R2": 0.3192751820760804
+    },
+    "training_zip_at_most_500": {
+        "training_records": 28617,
+        "testing_records": 7878,
+        "test_set_unchanged": true,
+        "MAE": 4.385684333793273,
+        "RMSE": 6.494693039228363,
+        "R2": 0.32037536208188955
+    }
+}

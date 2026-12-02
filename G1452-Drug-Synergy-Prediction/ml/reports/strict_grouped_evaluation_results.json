@@ -1,0 +1,18 @@
+{
+    "evaluation": "strict_drug_pair_held_out",
+    "dataset": "integrated_dataset.csv",
+    "records": 36497,
+    "unique_drug_pairs": 1089,
+    "training_records": 28619,
+    "testing_records": 7878,
+    "training_pairs": 871,
+    "testing_pairs": 218,
+    "feature_count_after_training_fit": 309,
+    "preprocessing": "fitted on training data only",
+    "metrics": {
+        "MAE": 4.45189351420691,
+        "RMSE": 6.687771151223494,
+        "R2": 0.27936614303441565,
+        "Pearson_r": 0.5321738883358577
+    }
+}

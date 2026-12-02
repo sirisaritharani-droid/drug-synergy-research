@@ -18,14 +18,15 @@ function Prediction() {
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState("");
+  const [prediction, setPrediction] = useState(null);
 
   async function handleSubmit(event) {
     event.preventDefault();
 
     setMessage("");
     setMessageType("");
+    setPrediction(null);
 
-    // Validate the inputs
     if (!drugA.trim() || !drugB.trim() || !cellLine.trim()) {
       setMessage("Please complete all three fields.");
       setMessageType("error");
@@ -38,19 +39,38 @@ function Prediction() {
       return;
     }
 
-    // Frontend-only validation demonstration.
-    // This does not call the backend or run a prediction.
     setIsLoading(true);
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      const response = await fetch("/api/v1/predict", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          drug_a: drugA.trim(),
+          drug_b: drugB.trim(),
+          cell_line: cellLine.trim(),
+        }),
+      });
 
-      setMessage(
-        "Inputs validated successfully. No prediction has been run. Backend integration is pending."
-      );
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          typeof data.detail === "string"
+            ? data.detail
+            : "Prediction request failed."
+        );
+      }
+
+      setPrediction(data);
+      setMessage("Prediction generated successfully.");
       setMessageType("success");
-    } catch {
-      setMessage("Something went wrong while checking the inputs. Please try again.");
+    } catch (error) {
+      setMessage(
+        error.message || "Unable to connect to the prediction service."
+      );
       setMessageType("error");
     } finally {
       setIsLoading(false);
@@ -64,7 +84,7 @@ function Prediction() {
         <h1>Drug Synergy Prediction</h1>
         <p>
           Enter the drug combination and cancer cell line
-          information to prepare your prediction request.
+          information to generate a machine learning prediction.
         </p>
       </div>
 
@@ -125,11 +145,11 @@ function Prediction() {
             {isLoading ? (
               <>
                 <LoaderCircle className="loading-icon" size={17} />
-                Checking Inputs...
+                Generating Prediction...
               </>
             ) : (
               <>
-                Prepare Request <ArrowRight size={17} />
+                Predict Synergy <ArrowRight size={17} />
               </>
             )}
           </button>
@@ -149,10 +169,22 @@ function Prediction() {
             </div>
           )}
 
+          {prediction && (
+            <div className="prediction-result">
+              <h2>Prediction Result</h2>
+              <p>Predicted ZIP Synergy Score</p>
+              <h3>{prediction.predicted_synergy_zip}</h3>
+              <p>
+                {prediction.drug_a} + {prediction.drug_b}
+              </p>
+              <p>Cell line: {prediction.cell_line}</p>
+              <p>Model: {prediction.model}</p>
+            </div>
+          )}
+
           <p className="form-disclaimer">
-            This form currently validates input details only.
-            Actual predictions require integration with the
-            project backend and machine learning model.
+            Predictions are computational estimates for research purposes
+            and are not clinical recommendations.
           </p>
         </form>
 
@@ -162,19 +194,18 @@ function Prediction() {
           </div>
           <h2>About this analysis</h2>
           <p>
-            The project aims to investigate drug combination
-            synergy using gene-expression features and
-            Drug Resistance Signatures.
+            Investigate drug combination synergy using DrugComb
+            synergy data and GDSC2 monotherapy response features.
           </p>
 
           <div className="side-detail">
             <Microscope size={19} />
-            <span>Gene expression-based features</span>
+            <span>GDSC2 response features</span>
           </div>
 
           <div className="side-detail">
             <FlaskConical size={19} />
-            <span>Two-drug combination input</span>
+            <span>Two-drug combination analysis</span>
           </div>
         </aside>
       </div>

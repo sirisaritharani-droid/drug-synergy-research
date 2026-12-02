@@ -1,0 +1,12 @@
+
+.venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.vscode/
+.ipynb_checkpoints/
+*.ipynb
+frontend/node_modules/
+frontend/dist/
+**/.DS_Store
